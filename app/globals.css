@@ -34,6 +34,7 @@
   --foreground: #09090b; /* Zinc-950 */
   --surface: #f4f4f5; /* Zinc-100 */
   --primary: #0891b2; /* Cyan-600 */
+  --primary-rgb: 8, 145, 178;
   --secondary: #0284c7; /* Sky-600 */
   --accent: #10b981; /* Emerald-500 */
 }
@@ -43,6 +44,7 @@
   --foreground: #fafafa; /* Zinc-50 */
   --surface: #18181b; /* Zinc-900 */
   --primary: #22d3ee; /* Cyan-400 */
+  --primary-rgb: 34, 211, 238;
   --secondary: #38bdf8; /* Sky-400 */
   --accent: #34d399; /* Emerald-400 */
 }
@@ -59,6 +61,10 @@
 @layer utilities {
   .glass-surface {
     @apply bg-surface/40 backdrop-blur-md border border-white/10 dark:border-white/5;
+  }
+
+  .glass-panel {
+    @apply bg-surface/60 backdrop-blur-lg border border-white/20 dark:border-white/10;
   }
 
   .gem-border {
@@ -81,6 +87,18 @@
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     -webkit-mask-composite: destination-out;
+  }
+
+  .ambient-shadow {
+    box-shadow: 0 20px 50px -12px rgba(var(--primary-rgb), 0.2);
+  }
+
+  .hover-ambient-glow {
+    transition: box-shadow 0.3s ease;
+  }
+
+  .hover-ambient-glow:hover {
+    box-shadow: 0 0 30px -5px var(--primary);
   }
 
   .bg-orb {

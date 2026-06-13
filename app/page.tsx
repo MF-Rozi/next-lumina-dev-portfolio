@@ -55,6 +55,16 @@ export default function Home() {
       {/* About Section */}
       <section id="about" className="py-24 px-6 bg-surface/20">
         <div className="mx-auto max-w-container-max">
+          <div className="flex flex-col items-center text-center mb-16">
+            <h2 className="text-3xl font-bold text-foreground mb-6">About Me</h2>
+            <p className="text-lg text-foreground/60 max-w-3xl leading-relaxed">
+              I am a passionate Full-Stack Developer dedicated to crafting high-performance, 
+              scalable web applications. My approach combines technical precision with a 
+              strong focus on user experience, ensuring every line of code serves a 
+              meaningful purpose in the digital landscape.
+            </p>
+          </div>
+          
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               { label: "Projects Completed", value: "12+", icon: "analytics" },

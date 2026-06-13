@@ -60,11 +60,11 @@
 
 @layer utilities {
   .glass-surface {
-    @apply bg-surface/40 backdrop-blur-md border border-white/10 dark:border-white/5;
+    @apply bg-surface/40 backdrop-blur-md border border-foreground/30 dark:border-white/10;
   }
 
   .glass-panel {
-    @apply bg-surface/60 backdrop-blur-lg border border-white/20 dark:border-white/10;
+    @apply bg-surface/60 backdrop-blur-lg border border-foreground/30 dark:border-white/10;
   }
 
   .gem-border {

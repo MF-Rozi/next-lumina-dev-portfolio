@@ -14,6 +14,7 @@ function cn(...inputs: ClassValue[]) {
 
 type ThemeContextType = {
   theme: string | undefined;
+  resolvedTheme: string | undefined;
   setTheme: (theme: string) => void;
   mounted: boolean;
 };
@@ -38,7 +39,7 @@ function useThemeToggleContext() {
  */
 export function ThemeToggle({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = React.useState(false);
-  const { theme, setTheme } = useTheme();
+  const { theme, resolvedTheme, setTheme } = useTheme();
 
   // Prevent hydration mismatch
   React.useEffect(() => {
@@ -46,8 +47,8 @@ export function ThemeToggle({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = React.useMemo(
-    () => ({ theme, setTheme, mounted }),
-    [theme, setTheme, mounted]
+    () => ({ theme, resolvedTheme, setTheme, mounted }),
+    [theme, resolvedTheme, setTheme, mounted]
   );
 
   return (
@@ -64,11 +65,11 @@ ThemeToggle.Button = function ThemeToggleButton({
   className,
   ...props
 }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
-  const { theme, setTheme, mounted } = useThemeToggleContext();
+  const { resolvedTheme, setTheme, mounted } = useThemeToggleContext();
 
   const toggleTheme = () => {
     if (!mounted) return;
-    setTheme(theme === "dark" ? "light" : "dark");
+    setTheme(resolvedTheme === "dark" ? "light" : "dark");
   };
 
   return (
@@ -93,7 +94,7 @@ ThemeToggle.Icon = function ThemeToggleIcon({
 }: {
   className?: string;
 }) {
-  const { theme, mounted } = useThemeToggleContext();
+  const { resolvedTheme, mounted } = useThemeToggleContext();
 
   // During SSR or before mounting, we render a placeholder to avoid layout shift
   if (!mounted) {
@@ -109,7 +110,7 @@ ThemeToggle.Icon = function ThemeToggleIcon({
 
   return (
     <span className={cn("material-symbols-outlined", className)}>
-      {theme === "dark" ? "light_mode" : "dark_mode"}
+      {resolvedTheme === "dark" ? "light_mode" : "dark_mode"}
     </span>
   );
 };

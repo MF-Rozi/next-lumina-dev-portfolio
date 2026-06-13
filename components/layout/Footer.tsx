@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { siteConfig } from "@/config/site";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -11,7 +12,7 @@ export function Footer() {
       <div className="mx-auto max-w-container-max flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex flex-col items-center md:items-start gap-2">
           <span className="text-sm font-medium text-foreground">
-            Copyright © {currentYear} MFR. All rights reserved.
+            Copyright © {currentYear} {siteConfig.logo.text}. All rights reserved.
           </span>
           <p className="text-xs text-foreground/50">
             Built with Next.js 16 and Tailwind CSS 4.
@@ -19,15 +20,15 @@ export function Footer() {
         </div>
 
         <div className="flex items-center gap-6">
-          <Link href="https://github.com" className="text-foreground/50 hover:text-primary transition-colors">
-            GitHub
-          </Link>
-          <Link href="https://linkedin.com" className="text-foreground/50 hover:text-primary transition-colors">
-            LinkedIn
-          </Link>
-          <Link href="https://twitter.com" className="text-foreground/50 hover:text-primary transition-colors">
-            Twitter
-          </Link>
+          {siteConfig.socialLinks.map((link) => (
+            <Link 
+              key={link.label} 
+              href={link.href} 
+              className="text-foreground/50 hover:text-primary transition-colors"
+            >
+              {link.label}
+            </Link>
+          ))}
         </div>
       </div>
     </footer>

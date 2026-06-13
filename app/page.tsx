@@ -1,6 +1,6 @@
 import * as React from "react";
-import Image from "next/image";
 import { ProjectCard } from "@/components/ui/ProjectCard";
+import { siteConfig } from "@/config/site";
 
 export default function Home() {
   return (
@@ -24,15 +24,14 @@ export default function Home() {
 
           <h1 className="text-display-xl md:text-7xl font-bold tracking-tight mb-8 max-w-4xl">
             <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              Crafting Digital Experiences
+              {siteConfig.hero.titleHighlight}
             </span>
             <br />
-            <span className="text-foreground">with Precision & Purpose</span>
+            <span className="text-foreground">{siteConfig.hero.titleMain}</span>
           </h1>
 
           <p className="text-lg text-foreground/60 max-w-2xl mb-12">
-            Full-stack developer specializing in building high-performance,
-            visually stunning applications with Next.js and Tailwind CSS.
+            {siteConfig.hero.bio}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center gap-4">
@@ -58,19 +57,12 @@ export default function Home() {
           <div className="flex flex-col items-center text-center mb-16">
             <h2 className="text-3xl font-bold text-foreground mb-6">About Me</h2>
             <p className="text-lg text-foreground/60 max-w-3xl leading-relaxed">
-              I am a passionate Full-Stack Developer dedicated to crafting high-performance, 
-              scalable web applications. My approach combines technical precision with a 
-              strong focus on user experience, ensuring every line of code serves a 
-              meaningful purpose in the digital landscape.
+              {siteConfig.aboutMe}
             </p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              { label: "Projects Completed", value: "12+", icon: "analytics" },
-              { label: "GitHub Streak", value: "45 Days", icon: "bolt" },
-              { label: "Academic Excellence", value: "3.9/4.0 GPA", icon: "school" },
-            ].map((stat) => (
+            {siteConfig.stats.map((stat) => (
               <div key={stat.label} className="glass-surface p-8 rounded-2xl flex flex-col items-center text-center">
                 <span className="material-symbols-outlined text-primary text-4xl mb-4">
                   {stat.icon}
@@ -92,22 +84,18 @@ export default function Home() {
         <div className="mx-auto max-w-container-max">
           <h2 className="text-3xl font-bold text-center mb-16">Powering My Workflow</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-6">
-            {[
-              "React", "Next.js", "TypeScript", "Tailwind", "Node.js", "PostgreSQL",
-              "Vercel", "Docker", "Figma", "Git", "Redis", "Python"
-            ].map((tech) => (
+            {siteConfig.techStack.map((tech) => (
               <div 
-                key={tech} 
+                key={tech.name} 
                 className="group glass-surface p-6 rounded-2xl flex flex-col items-center justify-center gap-4 transition-all duration-300 hover:scale-105 hover:-translate-y-1"
               >
                 <div className="w-12 h-12 bg-foreground/5 rounded-xl flex items-center justify-center grayscale group-hover:grayscale-0 group-hover:bg-primary/10 transition-all">
-                  {/* Icon Placeholder */}
                   <span className="material-symbols-outlined text-foreground/40 group-hover:text-primary">
-                    terminal
+                    {tech.icon}
                   </span>
                 </div>
                 <span className="text-xs font-bold text-foreground/50 group-hover:text-foreground transition-colors uppercase tracking-widest">
-                  {tech}
+                  {tech.name}
                 </span>
               </div>
             ))}
@@ -132,34 +120,16 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <ProjectCard
-              title="Lumina Analytics"
-              description="A real-time data visualization platform for monitoring complex system metrics with sub-second latency."
-              imageSrc="/globe.svg" // Placeholder
-              techStack={["Next.js 16", "TypeScript", "Redis"]}
-              href="/projects/lumina-analytics"
-            />
-            <ProjectCard
-              title="Aura Commerce"
-              description="Modern headless e-commerce solution featuring AI-driven product recommendations and seamless checkout."
-              imageSrc="/window.svg" // Placeholder
-              techStack={["React 19", "Tailwind 4", "Node.js"]}
-              href="#"
-            />
-            <ProjectCard
-              title="Nexus Dashboard"
-              description="Centralized command center for managing multi-cloud infrastructure and serverless workloads."
-              imageSrc="/next.svg" // Placeholder
-              techStack={["TypeScript", "Vercel Edge", "Prisma"]}
-              href="#"
-            />
-            <ProjectCard
-              title="Pulse Social"
-              description="Privacy-focused social networking platform built with decentralized protocols and end-to-end encryption."
-              imageSrc="/file.svg" // Placeholder
-              techStack={["Next.js", "Zustand", "PostgreSQL"]}
-              href="#"
-            />
+            {siteConfig.projects.map((project) => (
+              <ProjectCard
+                key={project.slug}
+                title={project.title}
+                description={project.description}
+                imageSrc={project.imageSrc}
+                techStack={project.techStack}
+                href={`/projects/${project.slug}`}
+              />
+            ))}
           </div>
         </div>
       </section>
@@ -173,7 +143,7 @@ export default function Home() {
             I&apos;m always open to discussing new projects, creative ideas or opportunities to be part of your visions.
           </p>
           <a 
-            href="mailto:contact@mfr.dev" 
+            href={`mailto:${siteConfig.email}`} 
             className="inline-flex h-14 items-center justify-center rounded-full bg-primary px-10 text-base font-bold text-white hover:bg-primary/90 transition-all shadow-xl shadow-primary/30 hover:scale-105 active:scale-95"
           >
             Start a Conversation

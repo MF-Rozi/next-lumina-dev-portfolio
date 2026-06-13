@@ -1,9 +1,22 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { VpsStatusTracker } from "@/components/domain/vps-tracker/VpsStatusTracker";
+import { projects } from "@/config/projects";
 
-export default function ProjectDetail() {
+interface PageProps {
+  params: Promise<{ slug: string }>;
+}
+
+export default async function ProjectPage({ params }: PageProps) {
+  const { slug } = await params;
+  const project = projects.find((p) => p.slug === slug);
+
+  if (!project) {
+    notFound();
+  }
+
   return (
     <div className="flex flex-col w-full min-h-screen">
       <div className="bg-orb top-[-10%] -right-20 h-[500px] w-[500px] opacity-10" />
@@ -22,17 +35,15 @@ export default function ProjectDetail() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div className="max-w-2xl">
               <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-                Lumina Analytics
+                {project.title}
               </h1>
               <p className="text-lg text-foreground/60 leading-relaxed">
-                A high-performance data visualization platform designed for real-time 
-                monitoring of distributed infrastructure. Built to handle millions of 
-                events with sub-second latency and precision rendering.
+                {project.description}
               </p>
             </div>
 
             <div className="flex flex-wrap gap-3">
-              {["Next.js 16", "Redis", "TypeScript", "Tailwind 4"].map((tag) => (
+              {project.techStack.map((tag) => (
                 <span 
                   key={tag}
                   className="px-4 py-2 rounded-full glass-surface text-xs font-bold uppercase tracking-wider text-primary border-primary/20"
@@ -51,8 +62,8 @@ export default function ProjectDetail() {
           {/* Main Visual */}
           <div className="relative aspect-video w-full rounded-3xl overflow-hidden glass-panel ambient-shadow mb-16 border border-white/5">
             <Image
-              src="/globe.svg" // Placeholder
-              alt="Lumina Analytics Dashboard"
+              src={project.imageSrc}
+              alt={project.title}
               fill
               className="object-cover p-24 opacity-50"
             />
@@ -80,14 +91,14 @@ export default function ProjectDetail() {
               
               <div className="flex items-center gap-3">
                 <a 
-                  href="#" 
+                  href={project.links.github}
                   className="h-12 flex items-center justify-center gap-2 rounded-xl glass-surface px-6 text-sm font-bold text-foreground hover:bg-surface/60 transition-all active:scale-95"
                 >
                   <span className="material-symbols-outlined text-lg">code</span>
                   Repository
                 </a>
                 <a 
-                  href="#" 
+                  href={project.links.live}
                   className="h-12 flex items-center justify-center gap-2 rounded-xl bg-primary px-8 text-sm font-bold text-white hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 active:scale-95"
                 >
                   <span className="material-symbols-outlined text-lg">rocket_launch</span>
@@ -102,37 +113,41 @@ export default function ProjectDetail() {
             <div>
               <h2 className="text-2xl font-bold mb-6 flex items-center gap-3">
                 <span className="h-8 w-1 bg-primary rounded-full" />
-                Problem Statement
+                About the Project
               </h2>
-              <p className="text-foreground/70 leading-relaxed">
-                Modern infrastructure generates vast amounts of telemetry data that 
-                traditional dashboards fail to visualize in real-time. The challenge 
-                was to create a system that can aggregate, process, and render this 
-                data with minimal overhead and maximum clarity.
-              </p>
-            </div>
-            <div>
-              <h2 className="text-2xl font-bold mb-6 flex items-center gap-3">
-                <span className="h-8 w-1 bg-primary rounded-full" />
-                Key Features
-              </h2>
-              <ul className="space-y-4">
-                {[
-                  "Real-time event streaming with WebSocket integration",
-                  "Advanced SVG-based data visualization engine",
-                  "Serverless edge processing for global low-latency",
-                  "Automated alerting and anomaly detection"
-                ].map((feature) => (
-                  <li key={feature} className="flex items-start gap-3 text-foreground/70">
-                    <span className="material-symbols-outlined text-primary text-xl">check_circle</span>
-                    {feature}
-                  </li>
+              <div className="space-y-4">
+                {project.content.map((paragraph, index) => (
+                  <p key={index} className="text-foreground/70 leading-relaxed">
+                    {paragraph}
+                  </p>
                 ))}
-              </ul>
+              </div>
             </div>
+            {project.features && (
+              <div>
+                <h2 className="text-2xl font-bold mb-6 flex items-center gap-3">
+                  <span className="h-8 w-1 bg-primary rounded-full" />
+                  Key Features
+                </h2>
+                <ul className="space-y-4">
+                  {project.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-3 text-foreground/70">
+                      <span className="material-symbols-outlined text-primary text-xl">check_circle</span>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
       </section>
     </div>
   );
+}
+
+export async function generateStaticParams() {
+  return projects.map((project) => ({
+    slug: project.slug,
+  }));
 }

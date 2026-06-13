@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/compound/theme-toggle/ThemeToggle";
+import { siteConfig } from "@/config/site";
 
 export function Navbar() {
   return (
@@ -10,23 +11,23 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-container-max items-center justify-between px-6">
         <Link href="/" className="flex items-center gap-2 group">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white font-bold group-hover:rotate-12 transition-transform">
-            M
+            {siteConfig.logo.initial}
           </div>
           <span className="text-xl font-bold tracking-tight text-foreground">
-            MFR<span className="text-primary">.</span>
+            {siteConfig.logo.text}<span className="text-primary">.</span>
           </span>
         </Link>
 
         <div className="hidden md:flex items-center gap-8 text-sm font-medium text-foreground/70">
-          <Link href="/#projects" className="hover:text-primary transition-colors">
-            Projects
-          </Link>
-          <Link href="/#about" className="hover:text-primary transition-colors">
-            About
-          </Link>
-          <Link href="/#stack" className="hover:text-primary transition-colors">
-            Stack
-          </Link>
+          {siteConfig.navLinks.map((link) => (
+            <Link 
+              key={link.href} 
+              href={link.href} 
+              className="hover:text-primary transition-colors"
+            >
+              {link.label}
+            </Link>
+          ))}
         </div>
 
         <div className="flex items-center gap-4">

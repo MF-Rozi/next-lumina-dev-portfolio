@@ -5,7 +5,6 @@ import Link from "next/link";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { ThemeToggle } from "@/components/compound/theme-toggle/ThemeToggle";
-import { VpsStatusTracker } from "@/components/domain/vps-tracker/VpsStatusTracker";
 import { siteConfig } from "@/config/site";
 
 function cn(...inputs: ClassValue[]) {
@@ -78,11 +77,6 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-4">
-          {/* Flexible container for links/telemetry */}
-          <div className="flex items-center gap-3">
-            <VpsStatusTracker />
-          </div>
-
           <ThemeToggle>
             <ThemeToggle.Button>
               <ThemeToggle.Icon />

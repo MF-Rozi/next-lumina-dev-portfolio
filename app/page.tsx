@@ -23,7 +23,7 @@ export default function Home() {
           </div>
 
           <h1 className="text-display-xl md:text-7xl font-bold tracking-tight mb-8 max-w-4xl">
-            <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            <span className="text-primary">
               {siteConfig.hero.titleHighlight}
             </span>
             <br />
@@ -70,7 +70,7 @@ export default function Home() {
                 <span className="text-3xl font-bold text-foreground mb-2">
                   {stat.value}
                 </span>
-                <span className="text-sm font-medium text-foreground/50 uppercase tracking-widest">
+                <span className="text-sm font-medium text-foreground/60">
                   {stat.label}
                 </span>
               </div>
@@ -94,7 +94,7 @@ export default function Home() {
                     {tech.icon}
                   </span>
                 </div>
-                <span className="text-xs font-bold text-foreground/50 group-hover:text-foreground transition-colors uppercase tracking-widest">
+                <span className="text-xs font-semibold text-foreground/60 group-hover:text-foreground transition-colors">
                   {tech.name}
                 </span>
               </div>

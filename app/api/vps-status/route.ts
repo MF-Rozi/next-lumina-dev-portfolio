@@ -44,11 +44,11 @@ export async function GET() {
       status: "offline",
       latency,
     });
-  } catch (error: any) {
+  } catch (error) {
     clearTimeout(timeoutId);
     
     const latency = Date.now() - start;
-    const isTimeout = error.name === "AbortError";
+    const isTimeout = error instanceof Error && error.name === "AbortError";
 
     return NextResponse.json({
       status: "offline",

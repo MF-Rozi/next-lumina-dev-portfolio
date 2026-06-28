@@ -40,3 +40,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local AI and Design Tool Artifacts
+.claude/
+.codex/
+.impeccable/
+*.local.json

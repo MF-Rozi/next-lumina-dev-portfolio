@@ -43,7 +43,10 @@ export function ThemeToggle({ children }: { children: React.ReactNode }) {
 
   // Prevent hydration mismatch
   React.useEffect(() => {
-    setMounted(true);
+    const timer = setTimeout(() => {
+      setMounted(true);
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   const value = React.useMemo(

@@ -1,110 +1,90 @@
-# Porto Landing — Modern Portfolio & Project Showcase
+# Next Lumina Dev Portfolio
 
-A high-performance, visually stunning developer portfolio and project showcase template built with **Next.js 16 (App Router)**, **React 19**, and **Tailwind CSS 4**.
+Next Lumina Dev Portfolio is a high-performance, visually stunning developer portfolio and project showcase template built using **Next.js 16 (App Router)**, **React 19**, and **Tailwind CSS 4**. It features an elegant dark-theme design aligned with **"The Digital Observatory"** design system.
 
-![Architecture](https://img.shields.io/badge/Architecture-Config--Driven-blue)
-![Framework](https://img.shields.io/badge/Next.js-16.2.9-black)
-![Style](https://img.shields.io/badge/Tailwind-4.0-38bdf8)
-![Type Safety](https://img.shields.io/badge/TypeScript-Strict-blue)
+The project decouples user-specific content from the presentation layers, adhering to Clean Architecture principles. Developers can customize the entire template without touching the React code.
+
+---
+
+## 🎨 Design System: The Digital Observatory
+
+This portfolio is styled under **The Digital Observatory** guidelines, prioritizing visual precision, clean hierarchies, and semantic feedback:
+
+*   **Restrained & Purposeful Accent Colors**: Color is used as a functional tool rather than raw decoration. Observatory Cyan (`#22d3ee` / `#0891b2`) and Telemetry Emerald (`#34d399` / `#10b981`) accents are restricted to <= 10% of any layout to steer visitor focus.
+*   **Volumetric Glassmorphism**: Cards and navigation containers use custom translucent panels (`glass-surface`) combined with code-driven borders (`gem-border`). Hovering on elements shifts them into a floating state with a soft, color-tuned ambient shadow.
+*   **Grotesque & Monospace Typographic Rhythm**: Displays use bold, tight-grotesque styles with letter-spacing constraints (>= -0.04em) to prevent characters from overlapping, paired with high-precision monospace labels (`Geist Mono`) for technical telemetry.
+*   **Full Keyboard & Screen Reader Accessibility**: Built with WCAG 2.1 AA compliant color contrast. The project grid supports native keyboard focus states and sequencing via Arrow keys (`Left`/`Right`/`Up`/`Down`/`Home`/`End`).
+*   **Respects Motion Preferences**: All animations respect `prefers-reduced-motion` settings, falling back to clean crossfades or instant state transitions.
+
+---
 
 ## ✨ Features
 
-- **🚀 Next.js 16 & React 19**: Leverages the latest features including the App Router, Server Components, and optimized hydration.
-- **🛠️ Fully Configuration-Driven**: Manage your entire portfolio—hero text, about description, tech stack, stats, and projects—from a single `config/` directory without touching component logic.
-- **📂 Dynamic Project Routing**: Automatically generates dedicated detail pages for an arbitrary number of projects using Next.js dynamic segments (`/projects/[slug]`).
-- **🎨 Tailwind CSS 4**: Utilizes the newest iteration of Tailwind for a modern, high-performance styling engine with custom "Glassmorphism" and "Ambient Glow" utility classes.
-- **🌗 Intelligent Dark Mode**: Seamless theme switching with hydration-safe persistence using `next-themes`.
-- **📊 Live VPS Status**: Integrated domain component that monitors infrastructure health (simulated/pluggable API).
-- **📱 Responsive & Polished**: Meticulously crafted for all screen sizes with smooth animations and high-fidelity aesthetics.
+*   **🚀 React 19 & Next.js 16 (App Router)**: Leverages React Server Components (RSC), optimized edge rendering, and Next.js Turbopack dev speeds.
+*   **🛠️ Configuration-Driven Architecture**: Decouples data from visual logic. The entire application—personal bio, social links, technology stack icons, metrics, and project logs—is managed inside [config/site.ts](config/site.ts) and [config/projects.ts](config/projects.ts).
+*   **📊 Live VPS Tracker**: Renders an interactive server health tracker that pings infrastructure targets (configured via IP in environmental variables) to show connection status and latency.
+*   **🌗 Hydration-Safe Dark Mode**: Sleek theme persistence using `next-themes` with zero layout shift or hydration mismatch flashes.
+*   **📂 Dynamic Routing**: Automatically generates dedicated project detail pages for an arbitrary list of projects via Next.js dynamic routing segments (`/projects/[slug]`).
 
 ---
 
-## 🏗️ Getting Started
+## 🏗️ Quick Start
 
-### Prerequisites
-- Node.js 20.x or later
-- npm or yarn
+This repository is designed as a GitHub template, allowing you to bootstrap your portfolio in seconds.
 
-### Installation
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-username/porto-landing.git
-   cd porto-landing
-   ```
+### 1. Generate Your Repository
+Click the **"Use this template"** button at the top of the GitHub repository page to create a new copy in your personal GitHub account.
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+### 2. Install & Run Locally
+Clone your new repository, install dependencies, and start the development server:
 
-3. Run the development server:
-   ```bash
-   npm run dev
-   ```
-   Open [http://localhost:3000](http://localhost:3000) to see the result.
-
----
-
-## ⚙️ Configuration
-
-The project is designed to be easily customizable via the `config/` folder.
-
-### 1. Site Metadata (`config/site.ts`)
-Update your personal information, social links, and layout settings:
-```typescript
-export const siteConfig = {
-  name: "Your Name",
-  role: "Your Role",
-  aboutMe: "A short bio about yourself...",
-  logo: { initial: "Y", text: "YourBrand" },
-  socialLinks: [...],
-  navLinks: [...]
-};
+```bash
+git clone https://github.com/your-username/your-portfolio-repo.git
+cd your-portfolio-repo
+npm install
+npm run dev
 ```
 
-### 2. Project Data (`config/projects.ts`)
-Add or remove projects from the `projects` array. Each entry automatically generates a dynamic route:
-```typescript
-export const projects = [
-  {
-    slug: "my-awesome-app",
-    title: "Awesome App",
-    description: "Brief summary...",
-    content: ["Paragraph 1", "Paragraph 2"],
-    techStack: ["React", "Next.js"],
-    links: { github: "...", live: "..." }
-  }
-];
+The app will start at `http://localhost:3000`.
+
+### 3. Configure Environments
+Copy the example environment file to `.env.local` and add your VPS IP address (or any public server API) to enable the VPS status tracker:
+
+```bash
+cp .env.example .env.local
 ```
 
----
+Inside `.env.local`:
+```env
+# IP or URL to target for VPS status telemetry
+VPS_TARGET_IP=https://your-server-ip-or-api
+```
 
-## 🛠️ Tech Stack
-
-- **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
-- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
-- **Icons**: [Material Symbols](https://fonts.google.com/icons)
-- **State/Themes**: [next-themes](https://github.com/pacocoursey/next-themes)
-- **Deployment**: Optimized for [Vercel](https://vercel.com/)
+### 4. Customizing Your Portfolio
+Modify the central config files to update the data rendered on your site:
+*   **Personal Branding & Stack**: Edit [config/site.ts](config/site.ts) to change your role, biography, statistics list, navigation links, and tech stack icons. (Find available icons at [Google Fonts Material Symbols](https://fonts.google.com/icons)).
+*   **Projects Details**: Add or remove entries in [config/projects.ts](config/projects.ts). Each entry automatically populates the grid and generates a dynamic detailed page.
 
 ---
 
 ## 📜 Project Structure
 
 ```text
-├── app/                  # App Router routes & layouts
-│   ├── projects/[slug]/  # Dynamic project detail pages
-│   └── api/              # API routes (VPS Status)
-├── components/           # Atomic & Domain components
-│   ├── layout/           # Navbar, Footer
+├── app/                  # App Router routes, layouts, and styles
+│   ├── api/              # API endpoints (VPS telemetry checks)
+│   ├── projects/[slug]/  # SSG dynamic project detail pages
+│   ├── globals.css       # Core Tailwind CSS & custom scrollbar directives
+│   └── layout.tsx        # Global shell and font providers
+├── components/           # UI Components
+│   ├── layout/           # Global Navbar & Footer components
 │   ├── ui/               # Reusable UI elements (ProjectCard)
-│   └── domain/           # Feature-specific components (VpsTracker)
-├── config/               # Centralized data store (Content & Projects)
-├── docs/                 # Project plans and design documents
-└── public/               # Static assets
+│   └── domain/           # Feature components (VpsStatusTracker)
+├── config/               # Centralized Data Configuration (Content & Projects)
+├── public/               # Static assets & placeholders
+└── PRODUCT.md / DESIGN.md # Strategic and Visual Design Guidelines
 ```
 
 ---
 
 ## 📄 License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is open-source and licensed under the MIT License. See [LICENSE](LICENSE) for details.

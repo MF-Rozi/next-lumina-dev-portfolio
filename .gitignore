@@ -44,6 +44,5 @@ next-env.d.ts
 # Local AI and Design Tool Artifacts
 .claude/
 .codex/
-.impeccable/critique/
-.impeccable/scratch/
+.impeccable/
 *.local.json

@@ -31,19 +31,24 @@ export function VpsStatusTracker() {
       if (!response.ok) throw new Error("API Error");
       const result = await response.json();
       setData(result);
-    } catch (error) {
+    } catch {
       setData({ status: "offline", latency: 0 });
     }
   }, []);
 
   React.useEffect(() => {
-    // Initial fetch
-    fetchStatus();
+    // Initial fetch deferred to avoid synchronous setState inside the render effect loop
+    const timer = setTimeout(() => {
+      fetchStatus();
+    }, 0);
 
     // Set up polling every 30 seconds
     const interval = setInterval(fetchStatus, 30000);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(timer);
+      clearInterval(interval);
+    };
   }, [fetchStatus]);
 
   const statusConfig = {

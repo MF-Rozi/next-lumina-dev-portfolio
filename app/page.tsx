@@ -1,125 +1,122 @@
 import * as React from "react";
 import { ProjectCard } from "@/components/ui/ProjectCard";
+import { VpsStatusTracker } from "@/components/domain/vps-tracker/VpsStatusTracker";
 import { siteConfig } from "@/config/site";
 
 export default function Home() {
   return (
-    <div className="flex flex-col w-full overflow-hidden">
-      {/* Background Orbs */}
-      <div className="bg-orb top-[-10%] -left-20 h-[500px] w-[500px]" />
-      <div className="bg-orb top-[40%] -right-20 h-[600px] w-[600px] opacity-10" />
+    <div className="flex flex-col w-full">
+      {/* Hero */}
+      <section className="relative px-6 pt-32 pb-28 md:pt-40 md:pb-36">
+        <div className="mx-auto grid max-w-container-max grid-cols-1 gap-16 lg:grid-cols-12">
+          <div className="lg:col-span-8 max-w-3xl">
+            <div className="mb-10 flex items-center gap-2.5">
+              <span className="relative flex h-2 w-2">
+                <span className="pulse-dot absolute inline-flex h-full w-full rounded-full bg-accent" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+              </span>
+              <span className="data-label">
+                {siteConfig.name} · {siteConfig.role} · Available for new
+                opportunities
+              </span>
+            </div>
 
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-20 px-6 overflow-hidden">
-        <div className="mx-auto max-w-container-max flex flex-col items-center text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-surface border-primary/20 mb-8 animate-fade-in">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
-            </span>
-            <span className="text-xs font-bold uppercase tracking-widest text-foreground/80">
-              Available for new opportunities
-            </span>
+            <h1 className="text-display-xl font-bold leading-[1.08] tracking-[-0.03em] mb-8">
+              {siteConfig.hero.titleHighlight} {siteConfig.hero.titleMain}
+            </h1>
+
+            <p className="mb-10 max-w-xl text-lg leading-relaxed text-muted">
+              {siteConfig.hero.bio}
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <a
+                href="#projects"
+                className="inline-flex h-12 items-center justify-center rounded-md bg-primary px-7 text-sm font-semibold text-background transition-colors hover:bg-secondary"
+              >
+                Explore Projects
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex h-12 items-center justify-center rounded-md border border-line px-7 text-sm font-semibold text-foreground transition-colors hover:border-line-strong"
+              >
+                Get in Touch
+              </a>
+            </div>
           </div>
 
-          <h1 className="text-display-xl md:text-7xl font-bold tracking-tight mb-8 max-w-4xl">
-            <span className="text-primary">
-              {siteConfig.hero.titleHighlight}
-            </span>
-            <br />
-            <span className="text-foreground">{siteConfig.hero.titleMain}</span>
-          </h1>
-
-          <p className="text-lg text-foreground/60 max-w-2xl mb-12">
-            {siteConfig.hero.bio}
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center gap-4">
-            <a 
-              href="#projects" 
-              className="h-12 flex items-center justify-center rounded-full bg-primary px-8 text-sm font-bold text-white hover:bg-primary/90 transition-all shadow-xl shadow-primary/30 active:scale-95"
-            >
-              Explore Projects
-            </a>
-            <a 
-              href="#contact" 
-              className="h-12 flex items-center justify-center rounded-full glass-surface px-8 text-sm font-bold text-foreground hover:bg-surface/60 transition-all active:scale-95"
-            >
-              Contact Me
-            </a>
+          {/* Telemetry / metadata column */}
+          <div className="lg:col-span-4 flex flex-col justify-end gap-8">
+            <VpsStatusTracker />
+            <dl className="hairline-y divide-y divide-line">
+              {siteConfig.stats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="flex items-baseline justify-between gap-6 py-4"
+                >
+                  <dt className="text-sm text-muted">{stat.label}</dt>
+                  <dd className="data-value text-lg font-medium">
+                    {stat.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </section>
 
-      {/* About Section */}
-      <section id="about" className="py-24 px-6 bg-surface/20">
+      {/* About */}
+      <section id="about" className="hairline-y px-6 py-24">
         <div className="mx-auto max-w-container-max">
-          <div className="flex flex-col items-center text-center mb-16">
-            <h2 className="text-3xl font-bold text-foreground mb-6">About Me</h2>
-            <p className="text-lg text-foreground/60 max-w-3xl leading-relaxed">
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+            <h2 className="md:col-span-4 text-2xl font-semibold tracking-[-0.02em]">
+              About
+            </h2>
+            <p className="md:col-span-8 text-lg leading-relaxed text-muted max-w-2xl">
               {siteConfig.aboutMe}
             </p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {siteConfig.stats.map((stat) => (
-              <div key={stat.label} className="glass-surface p-8 rounded-2xl flex flex-col items-center text-center">
-                <span className="material-symbols-outlined text-primary text-4xl mb-4">
-                  {stat.icon}
-                </span>
-                <span className="text-3xl font-bold text-foreground mb-2">
-                  {stat.value}
-                </span>
-                <span className="text-sm font-medium text-foreground/60">
-                  {stat.label}
-                </span>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* Tech Stack Section */}
-      <section id="stack" className="py-24 px-6">
+      {/* Stack */}
+      <section id="stack" className="px-6 py-24">
         <div className="mx-auto max-w-container-max">
-          <h2 className="text-3xl font-bold text-center mb-16">Powering My Workflow</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-6">
+          <div className="mb-12 flex items-baseline justify-between gap-6">
+            <h2 className="text-2xl font-semibold tracking-[-0.02em]">
+              Stack
+            </h2>
+            <span className="data-label">
+              {siteConfig.techStack.length} tools in daily rotation
+            </span>
+          </div>
+
+          <ul className="grid grid-cols-2 border-t border-l border-line sm:grid-cols-3 lg:grid-cols-4">
             {siteConfig.techStack.map((tech) => (
-              <div 
-                key={tech.name} 
-                className="group glass-surface p-6 rounded-2xl flex flex-col items-center justify-center gap-4 transition-all duration-300 hover:scale-105 hover:-translate-y-1"
+              <li
+                key={tech.name}
+                className="border-r border-b border-line px-4 py-4 text-sm font-medium text-foreground"
               >
-                <div className="w-12 h-12 bg-foreground/5 rounded-xl flex items-center justify-center grayscale group-hover:grayscale-0 group-hover:bg-primary/10 transition-all">
-                  <span className="material-symbols-outlined text-foreground/40 group-hover:text-primary">
-                    {tech.icon}
-                  </span>
-                </div>
-                <span className="text-xs font-semibold text-foreground/60 group-hover:text-foreground transition-colors">
-                  {tech.name}
-                </span>
-              </div>
+                {tech.name}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* Projects Grid */}
-      <section id="projects" className="py-24 px-6 bg-surface/20">
+      {/* Projects */}
+      <section id="projects" className="hairline-t px-6 py-24">
         <div className="mx-auto max-w-container-max">
-          <div className="flex items-end justify-between mb-16">
-            <div>
-              <h2 className="text-3xl font-bold mb-4">Featured Work</h2>
-              <p className="text-foreground/60 max-w-md">
-                A selection of high-impact projects built with modern technology stacks.
-              </p>
-            </div>
-            <a href="#" className="hidden sm:flex items-center gap-2 text-sm font-bold text-primary hover:underline">
-              View All Archive
-              <span className="material-symbols-outlined text-sm">open_in_new</span>
-            </a>
+          <div className="mb-12 flex items-baseline justify-between gap-6">
+            <h2 className="text-2xl font-semibold tracking-[-0.02em]">
+              Featured Work
+            </h2>
+            <span className="data-label">
+              {siteConfig.projects.length} selected cases
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {siteConfig.projects.map((project) => (
               <ProjectCard
                 key={project.slug}
@@ -134,20 +131,27 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Contact CTA */}
-      <section id="contact" className="py-32 px-6">
-        <div className="mx-auto max-w-3xl glass-surface p-12 rounded-3xl text-center gem-border relative overflow-hidden group">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity" />
-          <h2 className="text-4xl font-bold mb-6">Let&apos;s Build Something Extraordinary</h2>
-          <p className="text-lg text-foreground/60 mb-10">
-            I&apos;m always open to discussing new projects, creative ideas or opportunities to be part of your visions.
-          </p>
-          <a 
-            href={`mailto:${siteConfig.email}`} 
-            className="inline-flex h-14 items-center justify-center rounded-full bg-primary px-10 text-base font-bold text-white hover:bg-primary/90 transition-all shadow-xl shadow-primary/30 hover:scale-105 active:scale-95"
-          >
-            Start a Conversation
-          </a>
+      {/* Contact */}
+      <section id="contact" className="hairline-t px-6 py-28">
+        <div className="mx-auto flex max-w-container-max flex-col gap-8 md:grid md:grid-cols-12">
+          <h2 className="md:col-span-7 text-3xl font-semibold leading-tight tracking-[-0.02em]">
+            Build something with me
+          </h2>
+          <div className="md:col-span-5 flex flex-col gap-6">
+            <p className="text-muted leading-relaxed">
+              Open to full-time roles, freelance engagements and interesting
+              technical conversations. The fastest route is a direct email.
+            </p>
+            <div className="flex flex-col items-stretch gap-4 sm:flex-row sm:items-center">
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="inline-flex h-12 items-center justify-center rounded-md bg-primary px-7 text-sm font-semibold text-background transition-colors hover:bg-secondary"
+              >
+                Start a Conversation
+              </a>
+              <span className="data-value text-sm">{siteConfig.email}</span>
+            </div>
+          </div>
         </div>
       </section>
     </div>

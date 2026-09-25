@@ -53,50 +53,48 @@ export function VpsStatusTracker() {
 
   const statusConfig = {
     checking: {
-      dot: "bg-slate-400",
-      label: "Checking Server...",
+      dot: "bg-muted",
+      label: "Checking server",
     },
     online: {
-      dot: "bg-accent", // Emerald-500 from globals.css
-      label: "Online & Tracking",
+      dot: "bg-accent",
+      label: "Online",
     },
     offline: {
       dot: "bg-red-500",
-      label: "System Offline",
+      label: "Offline",
     },
   };
 
   const current = statusConfig[data.status];
 
   return (
-    <div className="glass-surface flex items-center gap-4 rounded-2xl px-5 py-3 w-fit transition-all duration-300">
-      <div className="relative flex h-3 w-3">
+    <div className="hairline flex w-fit items-center gap-3 rounded-md px-4 py-2.5">
+      <span className="relative flex h-2 w-2">
         {data.status !== "offline" && (
           <span
             className={cn(
-              "absolute inline-flex h-full w-full animate-ping rounded-full opacity-75",
+              "pulse-dot absolute inline-flex h-full w-full rounded-full",
               current.dot
             )}
           />
         )}
         <span
           className={cn(
-            "relative inline-flex h-3 w-3 rounded-full",
+            "relative inline-flex h-2 w-2 rounded-full",
             current.dot
           )}
         />
-      </div>
+      </span>
 
-      <div className="flex flex-col">
-        <span className="text-sm font-medium leading-none text-foreground">
-          {current.label}
-        </span>
-        {data.status === "online" && (
-          <span className="mt-1 text-xs font-mono text-foreground/60">
-            Latency: {data.latency}ms
-          </span>
-        )}
-      </div>
+      <span className="data-label">{current.label}</span>
+
+      {data.status === "online" && (
+        <>
+          <span className="h-3 w-px bg-line" aria-hidden="true" />
+          <span className="data-value text-xs">{data.latency}ms</span>
+        </>
+      )}
     </div>
   );
 }

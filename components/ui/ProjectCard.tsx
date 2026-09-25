@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { ArrowRight } from "@/components/ui/icons";
 
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -37,10 +38,6 @@ export function ProjectCard({
       targetIndex = (index + 1) % cardList.length;
     } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
       targetIndex = (index - 1 + cardList.length) % cardList.length;
-    } else if (e.key === "Home") {
-      targetIndex = 0;
-    } else if (e.key === "End") {
-      targetIndex = cardList.length - 1;
     }
 
     if (targetIndex !== -1) {
@@ -50,50 +47,45 @@ export function ProjectCard({
   };
 
   return (
-    <Link 
+    <Link
       href={href}
       onKeyDown={handleKeyDown}
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-2xl glass-surface gem-border hover-ambient-glow transition-all duration-500 hover:scale-[1.02] project-card-link",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background",
+        "project-card-link group relative flex flex-col overflow-hidden rounded-lg border border-line transition-colors duration-150 hover:border-line-strong focus-visible:outline-offset-4",
         className
       )}
     >
-      <div className="relative aspect-video w-full overflow-hidden">
+      <div className="relative aspect-video w-full overflow-hidden border-b border-line">
         <Image
           src={imageSrc}
           alt={title}
           fill
-          className="object-cover transition-transform duration-700 group-hover:scale-110"
+          sizes="(min-width: 768px) 50vw, 100vw"
+          className="object-cover saturate-[0.85] transition-[filter] duration-300 group-hover:saturate-100"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-60 transition-opacity group-hover:opacity-40" />
       </div>
 
       <div className="flex flex-col p-6">
-        <div className="flex flex-wrap gap-2 mb-4">
-          {techStack.map((tech) => (
-            <span 
-              key={tech}
-              className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/10 rounded-md border border-primary/20"
-            >
-              {tech}
-            </span>
-          ))}
+        <div className="mb-3 flex items-baseline justify-between gap-4">
+          <h3 className="text-lg font-semibold leading-snug">
+            {title}
+          </h3>
+          <span className="font-code text-muted transition-transform duration-150 ease-out group-hover:translate-x-1 group-hover:text-foreground">
+            <ArrowRight size={15} />
+          </span>
         </div>
-        
-        <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
-          {title}
-        </h3>
-        
-        <p className="text-sm text-foreground/60 line-clamp-2">
+
+        <p className="text-sm leading-relaxed text-muted line-clamp-2">
           {description}
         </p>
 
-        <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-primary">
-          View Project
-          <span className="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">
-            arrow_forward
-          </span>
+        <div className="mt-4 flex flex-wrap gap-x-1.5 gap-y-1 border-t border-line pt-4 font-code text-xs text-muted">
+          {techStack.map((tech, i) => (
+            <span key={tech} className="flex items-center gap-1.5">
+              {i > 0 && <span aria-hidden="true">·</span>}
+              {tech}
+            </span>
+          ))}
         </div>
       </div>
     </Link>

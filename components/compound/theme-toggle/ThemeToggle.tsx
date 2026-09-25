@@ -4,6 +4,7 @@ import * as React from "react";
 import { useTheme } from "next-themes";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { Moon, Sun } from "@/components/ui/icons";
 
 /**
  * Utility for merging tailwind classes
@@ -63,6 +64,7 @@ export function ThemeToggle({ children }: { children: React.ReactNode }) {
 
 /**
  * Interactive button for the ThemeToggle.
+ * Before hydration it renders the inactive glyph so the box never shifts.
  */
 ThemeToggle.Button = function ThemeToggleButton({
   className,
@@ -79,7 +81,7 @@ ThemeToggle.Button = function ThemeToggleButton({
     <button
       onClick={toggleTheme}
       className={cn(
-        "glass-surface flex h-10 w-10 items-center justify-center rounded-full transition-all hover:scale-105 active:scale-95",
+        "flex h-9 w-9 items-center justify-center rounded-md border border-line text-muted transition-colors hover:border-muted hover:text-foreground",
         className
       )}
       aria-label="Toggle theme"
@@ -89,8 +91,7 @@ ThemeToggle.Button = function ThemeToggleButton({
 };
 
 /**
- * Dynamic icon that reflects the current theme state.
- * Uses Material Symbols Outlined text as requested.
+ * Glyph that reflects the current theme state.
  */
 ThemeToggle.Icon = function ThemeToggleIcon({
   className,
@@ -99,21 +100,17 @@ ThemeToggle.Icon = function ThemeToggleIcon({
 }) {
   const { resolvedTheme, mounted } = useThemeToggleContext();
 
-  // During SSR or before mounting, we render a placeholder to avoid layout shift
   if (!mounted) {
     return (
-      <span
-        className={cn("material-symbols-outlined opacity-0", className)}
-        aria-hidden="true"
-      >
-        light_mode
+      <span className={cn("opacity-0", className)} aria-hidden="true">
+        <Sun size={15} />
       </span>
     );
   }
 
   return (
-    <span className={cn("material-symbols-outlined", className)}>
-      {resolvedTheme === "dark" ? "light_mode" : "dark_mode"}
+    <span className={className} aria-hidden="true">
+      {resolvedTheme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
     </span>
   );
 };

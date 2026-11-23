@@ -1,4 +1,4 @@
-import { projects } from "./projects";
+import { projects, type Project } from "./projects";
 
 export interface SiteConfig {
   name: string;
@@ -31,14 +31,17 @@ export interface SiteConfig {
     name: string;
     icon: string;
   }[];
-  projects: typeof projects;
+  /** Maximum number of featured projects shown on the Home page before overflowing to /projects. */
+  featuredProjectsLimit: number;
+  projects: Project[];
 }
 
 export const siteConfig: SiteConfig = {
   name: "MFRozi",
   role: "Full-Stack Developer",
   email: "contact@mfr.dev",
-  aboutMe: "I am a passionate Full-Stack Developer dedicated to crafting high-performance, scalable web applications. My approach combines technical precision with a strong focus on user experience, ensuring every line of code serves a meaningful purpose in the digital landscape.",
+  aboutMe:
+    "I work across the frontend and backend with a focus on clear architecture, predictable data flows, and accessible interfaces. Most of my day-to-day work involves TypeScript, React, Next.js, and PostgreSQL—shipping web applications and internal tooling that stay easy to read and operate after launch.",
   logo: {
     initial: "R",
     text: "MFRozi",
@@ -54,14 +57,14 @@ export const siteConfig: SiteConfig = {
     { label: "Threads", href: "https://threads.com/mfrozi" },
   ],
   hero: {
-    titleHighlight: "Crafting Digital Experiences",
-    titleMain: "with Precision & Purpose",
-    bio: "Full-stack developer specializing in building high-performance, visually stunning applications with Next.js and Tailwind CSS.",
+    titleHighlight: "Full-stack developer",
+    titleMain: "building web apps and developer tools.",
+    bio: "I build maintainable TypeScript web applications, APIs, and internal tooling with Next.js, Node.js, and PostgreSQL.",
   },
   stats: [
-    { label: "Projects Completed", value: "12+", icon: "analytics" },
-    { label: "GitHub Streak", value: "45 Days", icon: "bolt" },
-    { label: "Academic Excellence", value: "3.9/4.0 GPA", icon: "school" },
+    { label: "Location", value: "Remote · UTC+7", icon: "location_on" },
+    { label: "Focus", value: "Web & Tooling", icon: "code" },
+    { label: "Primary Stack", value: "Next.js · TS", icon: "layers" },
   ],
   techStack: [
     { name: "React", icon: "deployed_code" },
@@ -77,5 +80,19 @@ export const siteConfig: SiteConfig = {
     { name: "Redis", icon: "memory" },
     { name: "Python", icon: "terminal" },
   ],
-  projects: projects,
+  featuredProjectsLimit: 4,
+  projects,
 };
+
+/**
+ * Returns up to `featuredProjectsLimit` projects for the Home page,
+ * prioritizing items with `featured: true` while preserving catalog order.
+ */
+export function getFeaturedProjects(
+  allProjects: Project[] = siteConfig.projects,
+  limit: number = siteConfig.featuredProjectsLimit
+): Project[] {
+  const featured = allProjects.filter((project) => project.featured);
+  const rest = allProjects.filter((project) => !project.featured);
+  return [...featured, ...rest].slice(0, limit);
+}

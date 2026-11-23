@@ -1,7 +1,7 @@
-# Porto Landing Project
+# Next Dev Portfolio Template
 
 ## Project Overview
-Porto Landing is a modern landing page project built with the latest web technologies. It leverages **Next.js 16 (App Router)** and **React 19**, providing a high-performance and developer-friendly environment. Styling is handled via **Tailwind CSS 4**, and the project is fully typed with **TypeScript**.
+Next Dev Portfolio Template (`next-dev-portfolio-template`) is a modern developer portfolio template built with the latest web technologies. It leverages **Next.js 16 (App Router)** and **React 19**, providing a high-performance and developer-friendly environment. Styling is handled via **Tailwind CSS 4**, and the project is fully typed with **TypeScript**.
 
 ### Key Technologies
 - **Framework:** Next.js 16.2.9 (App Router)

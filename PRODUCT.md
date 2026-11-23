@@ -15,12 +15,12 @@ The site serves as a premium developer portfolio and project showcase for MFRozi
 ## Brand Personality
 - **Precise**: Clean, structured layouts with meticulous attention to detail (no awkward alignment, no text overflows).
 - **High-Performance**: Ultra-fast load times, seamless transitions, and intelligent dark mode.
-- **Sophisticated**: Premium dark/light themes with depth, subtle ambient glows (cyan/sky/emerald accents), and smooth motion.
+- **Sophisticated**: Purpose-built light and dark color modes across distinct design templates (`precision-grid`, `digital-observatory`, `blueprint`) with crisp typography, restrained accents, and smooth motion.
 
 ## Anti-references
 - **Generic SaaS Clichés**: Avoid side-stripe borders, generic ghost cards (1px border combined with soft wide shadows), and tiny uppercase tracked eyebrows above every section.
 - **Over-rounded Elements**: Avoid excessive rounding (radii > 16px for cards/sections). Keep buttons and tags pill-shaped if desired, but keep containers crisp.
-- **Unstructured Motion/Aesthetics**: Avoid repeating-linear-gradient stripes, sketch/doodle SVG graphics, and distracting hyper-active neon animations.
+- **Unstructured Motion/Aesthetics**: Avoid decorative diagonal repeating-linear-gradient stripes, sketch/doodle SVG graphics, and distracting hyper-active neon animations. *(A subtle `1px` orthogonal `linear-gradient` drafting grid is permitted in the `blueprint` template.)*
 - **Layout Overload**: Avoid identical, repetitive card grids that lack hierarchy.
 
 ## Design Principles

@@ -1,6 +1,7 @@
 ---
 date: 2026-09-24
-status: active
+status: superseded
+superseded_by: docs/plans/2026-11-23-001-feat-template-and-color-mode-plan.md
 type: feat
 origin: docs/brainstorms/2026-09-24-config-driven-themes-requirements.md
 title: feat: Config-driven theme registry and subscription

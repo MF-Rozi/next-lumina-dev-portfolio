@@ -1,19 +1,36 @@
 @import "tailwindcss";
 
-@theme {
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+  Tailwind v4 `@theme inline` bridge.
+
+  Color, font, and radius values are owned by `config/themes.ts` and emitted
+  at SSR into `<style id="porto-theme-registry">` by `<TemplateStyles />`.
+  Templates set private `--tpl-font-*` and `--tpl-radius-*` custom properties
+  so `@theme inline` never produces self-referential CSS variables.
+*/
+@theme inline {
   --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
   --color-secondary: var(--secondary);
   --color-accent: var(--accent);
+  --color-danger: var(--danger);
   --color-surface: var(--surface);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-muted: var(--muted);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  --font-body: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-headline: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-code: var(--font-plex-mono), ui-monospace, monospace;
+  --font-body: var(--tpl-font-body);
+  --font-headline: var(--tpl-font-headline);
+  --font-display: var(--tpl-font-display);
+  --font-code: var(--tpl-font-code);
+
+  --radius-card: var(--tpl-radius-card);
+  --radius-button: var(--tpl-radius-button);
+  --radius-badge: var(--tpl-radius-badge);
 
   --text-body-md: 1rem;
   --text-headline-md: 1.5rem;
@@ -22,45 +39,6 @@
 
   --spacing-section-gap: 6rem;
   --spacing-container-max: 80rem;
-
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 8px;
-}
-
-/*
-  Precision Grid — the replacement visual world.
-
-  One ink set per surface theme. Structure is carried entirely by
-  hairline rules; color marks interaction and telemetry only.
-  Themes are declared as data-theme token sets. New sets
-  (e.g. the reserved "blueprint" drafting world) are added as
-  further blocks and registered in config/theme.ts.
-*/
-
-:root,
-[data-theme="light"] {
-  --background: #ffffff;
-  --foreground: #16191d;
-  --muted: #5a646e;
-  --surface: #f6f7f8;
-  --line: #e3e6e9;
-  --line-strong: #16191d;
-  --primary: #0f62fe;
-  --secondary: #135fd8;
-  --accent: #198038;
-}
-
-[data-theme="dark"] {
-  --background: #0e1012;
-  --foreground: #e8eaec;
-  --muted: #979faa;
-  --surface: #171a1d;
-  --line: #25282c;
-  --line-strong: #e8eaec;
-  --primary: #4589ff;
-  --secondary: #78a9ff;
-  --accent: #42be65;
 }
 
 @layer base {
@@ -79,7 +57,7 @@
 
   ::selection {
     background-color: var(--primary);
-    color: var(--background);
+    color: var(--on-primary);
   }
 
   :focus-visible {
@@ -88,6 +66,7 @@
   }
 }
 
+/* Global shared utilities consumed by `components/` across all templates */
 @layer utilities {
   .hairline {
     @apply border border-line;
@@ -105,7 +84,6 @@
     @apply border-b border-line;
   }
 
-  /* data / telemetry voice */
   .data-label {
     @apply font-code text-code-label tracking-[0.02em] text-muted;
   }
@@ -114,6 +92,46 @@
     @apply font-code text-foreground;
     font-variant-numeric: tabular-nums;
   }
+}
+
+/* Template-exclusive structural utilities: Digital Observatory */
+[data-template="digital-observatory"] .glass-surface {
+  background-color: color-mix(in srgb, var(--surface) 72%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+}
+
+[data-template="digital-observatory"] .glass-panel {
+  background-color: color-mix(in srgb, var(--surface) 84%, transparent);
+  backdrop-filter: blur(16px);
+  border: 1px solid color-mix(in srgb, var(--line) 90%, transparent);
+}
+
+[data-template="digital-observatory"] .gem-border {
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--line) 90%, transparent);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+[data-template="digital-observatory"] .gem-border:hover {
+  border-color: color-mix(in srgb, var(--primary) 65%, var(--line-strong));
+  background-color: color-mix(in srgb, var(--surface) 92%, transparent);
+}
+
+/* Template-exclusive structural utilities: Blueprint */
+[data-template="blueprint"] .blueprint-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--line) 42%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--line) 42%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 32px 32px;
 }
 
 @keyframes status-pulse {

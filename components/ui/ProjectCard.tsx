@@ -11,7 +11,7 @@ function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-interface ProjectCardProps {
+export interface ProjectCardProps {
   title: string;
   description: string;
   imageSrc: string;
@@ -29,7 +29,8 @@ export function ProjectCard({
   className,
 }: ProjectCardProps) {
   const handleKeyDown = (e: React.KeyboardEvent<HTMLAnchorElement>) => {
-    const cardList = document.querySelectorAll<HTMLAnchorElement>(".project-card-link");
+    const cardList =
+      document.querySelectorAll<HTMLAnchorElement>(".project-card-link");
     const index = Array.from(cardList).indexOf(e.currentTarget);
     if (index === -1) return;
 
@@ -51,11 +52,11 @@ export function ProjectCard({
       href={href}
       onKeyDown={handleKeyDown}
       className={cn(
-        "project-card-link group relative flex flex-col overflow-hidden rounded-lg border border-line transition-colors duration-150 hover:border-line-strong focus-visible:outline-offset-4",
+        "project-card-link group relative flex flex-col overflow-hidden rounded-card border border-line bg-surface/40 transition-colors duration-150 hover:border-line-strong focus-visible:outline-offset-4",
         className
       )}
     >
-      <div className="relative aspect-video w-full overflow-hidden border-b border-line">
+      <div className="relative aspect-video w-full overflow-hidden border-b border-line bg-surface">
         <Image
           src={imageSrc}
           alt={title}
@@ -65,11 +66,9 @@ export function ProjectCard({
         />
       </div>
 
-      <div className="flex flex-col p-6">
+      <div className="flex flex-1 flex-col p-6">
         <div className="mb-3 flex items-baseline justify-between gap-4">
-          <h3 className="text-lg font-semibold leading-snug">
-            {title}
-          </h3>
+          <h3 className="text-lg font-semibold leading-snug">{title}</h3>
           <span className="font-code text-muted transition-transform duration-150 ease-out group-hover:translate-x-1 group-hover:text-foreground">
             <ArrowRight size={15} />
           </span>
@@ -79,13 +78,15 @@ export function ProjectCard({
           {description}
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-x-1.5 gap-y-1 border-t border-line pt-4 font-code text-xs text-muted">
-          {techStack.map((tech, i) => (
-            <span key={tech} className="flex items-center gap-1.5">
-              {i > 0 && <span aria-hidden="true">·</span>}
-              {tech}
-            </span>
-          ))}
+        <div className="mt-auto pt-4">
+          <div className="flex flex-wrap gap-x-1.5 gap-y-1 border-t border-line pt-4 font-code text-xs text-muted">
+            {techStack.map((tech, i) => (
+              <span key={tech} className="flex items-center gap-1.5">
+                {i > 0 && <span aria-hidden="true">·</span>}
+                {tech}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </Link>

@@ -6,9 +6,6 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { Moon, Sun } from "@/components/ui/icons";
 
-/**
- * Utility for merging tailwind classes
- */
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
@@ -35,14 +32,15 @@ function useThemeToggleContext() {
 }
 
 /**
- * Root Provider for the ThemeToggle compound component.
- * Handles next-themes integration and hydration safety.
+ * Root provider for the ThemeToggle compound component.
+ * Toggles between Light and Dark color modes (`data-theme`) when
+ * `themeConfig.enableModeToggle` is enabled.
  */
 export function ThemeToggle({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = React.useState(false);
   const { theme, resolvedTheme, setTheme } = useTheme();
 
-  // Prevent hydration mismatch
+  // Deferred mount avoids synchronous setState inside useEffect (React 19 lint rule)
   React.useEffect(() => {
     const timer = setTimeout(() => {
       setMounted(true);
@@ -63,8 +61,7 @@ export function ThemeToggle({ children }: { children: React.ReactNode }) {
 }
 
 /**
- * Interactive button for the ThemeToggle.
- * Before hydration it renders the inactive glyph so the box never shifts.
+ * Interactive Light/Dark color-mode toggle button.
  */
 ThemeToggle.Button = function ThemeToggleButton({
   className,
@@ -79,19 +76,24 @@ ThemeToggle.Button = function ThemeToggleButton({
 
   return (
     <button
+      type="button"
       onClick={toggleTheme}
       className={cn(
-        "flex h-9 w-9 items-center justify-center rounded-md border border-line text-muted transition-colors hover:border-muted hover:text-foreground",
+        "flex h-9 w-9 items-center justify-center rounded-button border border-line text-muted transition-colors hover:border-line-strong hover:text-foreground",
         className
       )}
-      aria-label="Toggle theme"
+      aria-label={
+        mounted
+          ? `Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode`
+          : "Toggle color mode"
+      }
       {...props}
     />
   );
 };
 
 /**
- * Glyph that reflects the current theme state.
+ * Glyph reflecting the active Light/Dark color mode.
  */
 ThemeToggle.Icon = function ThemeToggleIcon({
   className,

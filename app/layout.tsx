@@ -1,8 +1,19 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import {
+  Geist,
+  Geist_Mono,
+  IBM_Plex_Mono,
+  IBM_Plex_Sans,
+  Space_Grotesk,
+} from "next/font/google";
+import { TemplateStyles } from "@/components/providers/TemplateStyles";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
+import {
+  getActiveTemplate,
+  themeConfig,
+  type TemplateKey,
+} from "@/config/themes";
+import { getTemplateModule } from "@/templates/registry";
 import "./globals.css";
 
 const plexSans = IBM_Plex_Sans({
@@ -19,9 +30,33 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const templateFontClasses: Record<TemplateKey, string> = {
+  "precision-grid": `${plexSans.variable} ${plexMono.variable}`,
+  "digital-observatory": `${geistSans.variable} ${geistMono.variable}`,
+  blueprint: `${spaceGrotesk.variable} ${plexMono.variable}`,
+};
+
 export const metadata: Metadata = {
   title: "MFR | Developer Portfolio",
-  description: "Crafting Digital Experiences with Next.js and Tailwind CSS",
+  description: "Full-stack developer portfolio and project archive built with Next.js and Tailwind CSS.",
 };
 
 export default function RootLayout({
@@ -29,15 +64,26 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const activeTemplate = getActiveTemplate();
+  const { Navbar, Footer } = getTemplateModule(themeConfig.activeTemplate);
+  const fontClasses = templateFontClasses[themeConfig.activeTemplate];
+
   return (
     <html
       lang="en"
-      className={`${plexSans.variable} ${plexMono.variable} h-full antialiased`}
+      data-template={activeTemplate.key}
+      className={`${fontClasses} h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        <TemplateStyles />
+      </head>
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
-        <ThemeProvider attribute="data-theme" defaultTheme="system" enableSystem>
-          <Navbar />
+        <ThemeProvider
+          defaultColorMode={themeConfig.defaultColorMode}
+          enableModeToggle={themeConfig.enableModeToggle}
+        >
+          <Navbar enableModeToggle={themeConfig.enableModeToggle} />
           <main className="flex-grow">{children}</main>
           <Footer />
         </ThemeProvider>

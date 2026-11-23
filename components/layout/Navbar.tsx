@@ -5,51 +5,25 @@ import Link from "next/link";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { ThemeToggle } from "@/components/compound/theme-toggle/ThemeToggle";
+import { useActiveSection } from "@/components/layout/useActiveSection";
 import { siteConfig } from "@/config/site";
 
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function Navbar() {
-  const [activeSection, setActiveSection] = React.useState<string>("");
+export interface NavbarProps {
+  enableModeToggle: boolean;
+}
 
-  React.useEffect(() => {
-    const observerOptions = {
-      root: null,
-      rootMargin: "-30% 0px -50% 0px",
-      threshold: 0.1,
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
-        }
-      });
-    }, observerOptions);
-
-    const sections = document.querySelectorAll("section[id]");
-    sections.forEach((section) => observer.observe(section));
-
-    const handleScroll = () => {
-      if (window.scrollY < 100) {
-        setActiveSection("");
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      sections.forEach((section) => observer.unobserve(section));
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+export function Navbar({ enableModeToggle }: NavbarProps) {
+  const activeSection = useActiveSection();
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-line bg-background/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-container-max items-center justify-between px-6">
         <Link href="/" className="flex items-center gap-3">
-          <span className="flex h-8 w-8 items-center justify-center rounded-sm bg-primary font-code text-[13px] font-semibold text-background">
+          <span className="flex h-8 w-8 items-center justify-center rounded-badge bg-primary font-code text-[13px] font-semibold text-on-primary">
             {siteConfig.logo.initial}
           </span>
         </Link>
@@ -76,15 +50,17 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-3">
-          <ThemeToggle>
-            <ThemeToggle.Button>
-              <ThemeToggle.Icon />
-            </ThemeToggle.Button>
-          </ThemeToggle>
+          {enableModeToggle && (
+            <ThemeToggle>
+              <ThemeToggle.Button>
+                <ThemeToggle.Icon />
+              </ThemeToggle.Button>
+            </ThemeToggle>
+          )}
 
           <Link
             href="/#contact"
-            className="hidden sm:flex h-9 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-background transition-colors hover:bg-secondary"
+            className="flex h-9 items-center justify-center rounded-button bg-primary px-4 text-sm font-medium text-on-primary transition-colors hover:bg-secondary"
           >
             Contact
           </Link>
